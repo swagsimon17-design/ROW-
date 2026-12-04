@@ -1,28 +1,36 @@
-# Personal Dashboard
+# Click counter
 
-A set of small, self-contained HTML apps that share a top bar.
+[index.html](index.html) is a one-page click counter. The count starts at 0. **Add 1** adds one to the count, and **Reset** sets the count back to 0.
 
-## Deploy your own copy
+## Use the counter
 
-[![Deploy with Vercel](https://vercel.com/button)](https://vercel.com/new/clone?repository-url=https%3A%2F%2Fgithub.com%2FRowanThistlebrooke%2FYTdashh1)
+Open `index.html` in a browser. The page needs no build step and no install.
 
-One click → Vercel signs you in, copies the repo to your GitHub, and deploys it. ~30 seconds to a live URL.
+## Check the counter in Chrome
 
-## How to use
+The check needs Node.js 20 or later and Google Chrome. It drives the Chrome that is already installed, so it downloads no browser.
 
-Open any `.html` file directly in your browser — no build step, no install.
+Install the dependencies once:
 
-| File | What it is |
-|---|---|
-| [index.html](index.html) | Goals tracker (Day Ring, Goal Ticker, To Do list) — the home page |
-| [health.html](health.html) | Supplement / daily stack tracker |
-| [po-water.html](po-water.html) | Water intake tracker |
-| [finance.html](finance.html) | Finances |
-| [gym.html](gym.html) | Progressive overload gym tracker |
-| [topbar.js](topbar.js) | Shared top bar — auto-injected into pages that `<script src="topbar.js">` |
+```sh
+npm install
+```
 
-Each app stores its own state in browser `localStorage`. No accounts, no server.
+Run the check:
 
-## Building from scratch
+```sh
+npm run check
+```
 
-[BUILD_DASHBOARD.md](BUILD_DASHBOARD.md) is the prompt I gave Claude to generate `index.html` — paste it into Claude if you want to rebuild that page yourself.
+The check opens `index.html` in headless Chrome, clicks the buttons, and reads the text of `#count` after each step:
+
+1. The page loads and shows 0.
+2. **Add 1**, clicked three times, shows 3.
+3. **Reset** shows 0.
+4. **Add 1**, clicked once more, shows 1.
+
+The command exits 0 when all four steps pass. When a step fails, the command prints that step and what `#count` showed, then exits 1. Each run saves a screenshot of the page at count 3 to `proof/count-3.png`.
+
+Recorded pass, intentional Reset failure, and restored pass outputs live in [proof/RUNS.md](proof/RUNS.md).
+
+The other `.html` files, `topbar.js`, and `BUILD_DASHBOARD.md` are left over from an earlier dashboard. The counter does not use them.
