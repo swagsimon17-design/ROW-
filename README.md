@@ -31,4 +31,6 @@ The check opens `index.html` in headless Chrome, clicks the buttons, and reads t
 
 The command exits 0 when all four steps pass. When a step fails, the command prints that step and what `#count` showed, then exits 1. Each run saves a screenshot of the page at count 3 to `proof/count-3.png`.
 
+Recorded pass, intentional Reset failure, and restored pass outputs live in [proof/RUNS.md](proof/RUNS.md).
+
 The other `.html` files, `topbar.js`, and `BUILD_DASHBOARD.md` are left over from an earlier dashboard. The counter does not use them.
